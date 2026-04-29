@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <rect width="200" height="200" fill="#F0F2F4"/>
+  <!-- Mountain / image icon -->
+  <path d="M60 140 L90 100 L110 120 L130 90 L160 140Z" fill="#D0D5DB" stroke="none"/>
+  <!-- Sun circle -->
+  <circle cx="70" cy="80" r="14" fill="#D0D5DB"/>
+  <!-- Border lines suggesting a photo frame -->
+  <rect x="1" y="1" width="198" height="198" rx="2" stroke="#DDE0E4" stroke-width="1.5" fill="none"/>
+</svg>

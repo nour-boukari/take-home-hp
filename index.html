@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HP Offer Tiles Simulator</title>
+  <link rel="stylesheet" href="styles/reset.css">
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/tiles.css">
+  <link rel="stylesheet" href="styles/components.css">
+</head>
+<body>
+
+  <!-- ── Device card ─────────────────────────────────────────────── -->
+  <header class="device-card">
+    <div class="device-card__inner container">
+      <div class="device-card__image-wrap skeleton">
+        <img
+          id="device-image"
+          alt=""
+          class="device-card__image"
+          width="280"
+          height="220"
+          decoding="async"
+          fetchpriority="high"
+        >
+      </div>
+
+      <div class="device-card__info">
+        <div class="device-card__serial-row">
+          <span class="device-card__label" id="serial-label">Serial number:</span>
+
+          <!-- Custom dropdown / combobox -->
+          <div
+            class="dropdown"
+            id="serial-dropdown"
+            aria-labelledby="serial-label"
+          >
+            <button
+              class="dropdown__trigger"
+              id="dropdown-trigger"
+              type="button"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              aria-controls="dropdown-list"
+            >
+              <span class="dropdown__value" id="dropdown-value">Loading…</span>
+              <svg class="dropdown__chevron" width="16" height="9" viewBox="0 0 16 9" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M15.8536 8.35355C15.6583 8.54882 15.3417 8.54882 15.1464 8.35355L8 1.20711L0.853554 8.35355C0.658291 8.54881 0.341709 8.54881 0.146446 8.35355C-0.0488167 8.15829 -0.0488166 7.84171 0.146446 7.64645L7.64645 0.146445C7.84171 -0.0488174 8.15829 -0.0488174 8.35355 0.146446L15.8536 7.64645C16.0488 7.84171 16.0488 8.15829 15.8536 8.35355Z" fill="currentColor"/>
+              </svg>
+            </button>
+            <ul
+              class="dropdown__list"
+              id="dropdown-list"
+              role="listbox"
+              aria-label="Select serial number"
+              hidden
+            ></ul>
+          </div>
+        </div>
+
+        <dl class="device-card__details">
+          <div class="device-card__detail">
+            <dt>Product name:</dt>
+            <dd id="device-name">—</dd>
+          </div>
+          <div class="device-card__detail">
+            <dt>Warranty status:</dt>
+            <dd id="device-warranty">—</dd>
+          </div>
+          <div class="device-card__detail">
+            <dt>Product number:</dt>
+            <dd id="device-product-number">—</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ── Promotions & deals ──────────────────────────────────────── -->
+    <section class="section" id="promotions-section" aria-labelledby="promotions-heading">
+      <div class="container">
+        <h2 class="section__heading" id="promotions-heading">Promotions &amp; deals</h2>
+
+        <div class="offers-grid">
+
+          <div class="offers-grid__carousel">
+            <article
+              class="tile tile--carousel"
+              id="carousel-tile"
+              aria-label="Promotional offers carousel"
+            >
+              <div
+                class="carousel__content"
+                id="carousel-content"
+                aria-live="polite"
+                aria-atomic="true"
+              >
+                <div class="carousel__slide skeleton-slide" aria-hidden="true">
+                  <div class="skeleton skeleton--logo"></div>
+                  <div class="skeleton skeleton--title"></div>
+                  <div class="skeleton skeleton--line"></div>
+                  <div class="skeleton skeleton--line skeleton--line-short"></div>
+                  <div class="skeleton skeleton--btn"></div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Nav sits outside the tile so it can straddle the bottom edge -->
+            <div class="carousel__nav" id="carousel-nav" aria-label="Carousel navigation" hidden>
+              <button
+                class="carousel__btn"
+                id="carousel-prev"
+                type="button"
+                aria-label="Previous offer"
+              >
+                <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                  <path d="M17.7803 6.96967C18.0732 7.26256 18.0732 7.73744 17.7803 8.03033L10.8107 15L17.7803 21.9697C18.0732 22.2626 18.0732 22.7374 17.7803 23.0303C17.4874 23.3232 17.0126 23.3232 16.7197 23.0303L9.21966 15.5303C9.07901 15.3897 8.99999 15.1989 8.99999 15C8.99999 14.8011 9.07901 14.6103 9.21966 14.4697L16.7197 6.96967C17.0126 6.67678 17.4874 6.67677 17.7803 6.96967Z" fill="currentColor"/>
+                </svg>
+              </button>
+              <button
+                class="carousel__btn"
+                id="carousel-next"
+                type="button"
+                aria-label="Next offer"
+              >
+                <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                  <path d="M12.2197 23.0303C11.9268 22.7374 11.9268 22.2626 12.2197 21.9697L19.1893 15L12.2197 8.03032C11.9268 7.73742 11.9268 7.26255 12.2197 6.96966C12.5126 6.67676 12.9874 6.67676 13.2803 6.96966L20.7803 14.4697C20.921 14.6103 21 14.8011 21 15C21 15.1989 20.921 15.3897 20.7803 15.5303L13.2803 23.0303C12.9874 23.3232 12.5126 23.3232 12.2197 23.0303Z" fill="currentColor"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="offers-grid__stack" id="stack-container">
+            <article class="tile tile--small" aria-hidden="true">
+              <div class="tile__image-wrap skeleton"></div>
+              <div class="tile__body">
+                <div class="skeleton skeleton--title"></div>
+                <div class="skeleton skeleton--line"></div>
+                <div class="skeleton skeleton--line skeleton--line-short"></div>
+                <div class="skeleton skeleton--btn"></div>
+              </div>
+            </article>
+            <article class="tile tile--sku" aria-hidden="true">
+              <div class="tile__image-wrap skeleton"></div>
+              <div class="tile__body">
+                <div class="skeleton skeleton--line"></div>
+                <div class="skeleton skeleton--line skeleton--line-short"></div>
+                <div class="skeleton skeleton--price"></div>
+                <div class="skeleton skeleton--btn"></div>
+              </div>
+            </article>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── You may also like ───────────────────────────────────────── -->
+    <section class="section" id="also-like-section" aria-labelledby="also-like-heading">
+      <div class="container">
+        <h2 class="section__heading" id="also-like-heading">You may also like</h2>
+        <div id="banner-container">
+          <article class="tile tile--banner" aria-hidden="true">
+            <div class="tile__image-wrap skeleton"></div>
+            <div class="tile__body">
+              <div class="skeleton skeleton--title"></div>
+              <div class="skeleton skeleton--line"></div>
+              <div class="skeleton skeleton--line skeleton--line-short"></div>
+              <div class="skeleton skeleton--btn"></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── Sticky footer ──────────────────────────────────────────────── -->
+  <div
+    class="sticky-footer"
+    id="sticky-footer"
+    role="complementary"
+    aria-label="Promotional offer"
+    hidden
+  >
+    <div class="sticky-footer__inner">
+      <p class="sticky-footer__title" id="footer-title"></p>
+      <a href="#" class="btn btn--primary sticky-footer__cta" id="footer-cta"></a>
+      <button
+        class="sticky-footer__close"
+        id="footer-close"
+        type="button"
+        aria-label="Dismiss promotional offer"
+      >
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+          <path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ── Event log panel ────────────────────────────────────────────── -->
+  <aside class="event-log" id="event-log" aria-label="Customer event log">
+    <div class="event-log__header">
+      <button class="event-log__toggle" id="event-log-toggle" type="button" aria-expanded="true" aria-controls="event-log-list" aria-label="Collapse event log">
+        <span class="event-log__title">Event Log</span>
+        <svg class="event-log__chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true" focusable="false">
+          <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <button class="event-log__clear" id="event-log-clear" type="button">Clear</button>
+    </div>
+    <ol
+      class="event-log__list"
+      id="event-log-list"
+      aria-live="polite"
+      aria-label="Recent customer events"
+    ></ol>
+  </aside>
+
+  <script src="scripts/renderer.js"></script>
+  <script src="scripts/tracker.js"></script>
+  <script src="scripts/app.js"></script>
+</body>
+</html>

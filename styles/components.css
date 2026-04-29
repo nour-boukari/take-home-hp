@@ -1,0 +1,234 @@
+/* ── Buttons ─────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+  padding: 8px 20px;
+  gap: 8px;
+  border-radius: var(--radius-button);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s, box-shadow 0.15s;
+  white-space: nowrap;
+  text-decoration: none;
+  font-family: var(--font-family);
+  /* Respect button character limits from spec */
+  max-width: 30ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.btn--primary {
+  background: var(--color-primary);
+  color: #ffffff;
+  border-color: var(--color-primary);
+}
+
+.btn--primary:hover {
+  background: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+}
+
+.btn--primary:active {
+  background: var(--color-primary-active);
+  border-color: var(--color-primary-active);
+}
+
+.btn--outline {
+  background: transparent;
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.btn--outline:hover {
+  background: color-mix(in srgb, var(--color-primary) 5%, transparent);
+  border-color: var(--color-primary-hover);
+}
+
+.btn--outline:active {
+  background: color-mix(in srgb, var(--color-primary) 10%, transparent);
+  border-color: var(--color-primary-active);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* ── Custom dropdown ──────────────────────────────────────────────────
+   Replaces native <select> to match Figma selector component
+──────────────────────────────────────────────────────────────────── */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown__trigger {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  min-width: 200px;
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--radius-dropdown);
+  background: var(--color-bg-card);
+  color: var(--color-text-heading);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+  font-family: var(--font-family);
+}
+
+.dropdown__trigger:hover {
+  border-color: var(--color-input-border-hover);
+  background: var(--color-input-bg-hover);
+}
+
+.dropdown__trigger[aria-expanded='true'],
+.dropdown__trigger[aria-expanded='true']:hover {
+  border-color: var(--color-input-border);
+  border-bottom-color: transparent;
+  border-radius: var(--radius-dropdown) var(--radius-dropdown) 0 0;
+  background: var(--color-bg-card);
+  position: relative;
+  z-index: 201;
+}
+
+.dropdown__trigger:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.dropdown__value {
+  flex: 1;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dropdown__chevron {
+  flex-shrink: 0;
+  color: var(--color-input-border);
+  transform: rotate(180deg);
+  transition: transform 0.2s;
+}
+
+.dropdown__trigger[aria-expanded='true'] .dropdown__chevron {
+  transform: rotate(0deg);
+}
+
+.dropdown__list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  min-width: 200px;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-input-border);
+  border-top: 1px solid var(--color-divider);
+  border-radius: 0 0 var(--radius-dropdown) var(--radius-dropdown);
+  box-shadow: var(--shadow-dropdown);
+  z-index: 200;
+  padding: 4px;
+  animation: dropdown-open 0.12s ease;
+}
+
+@keyframes dropdown-open {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.dropdown__option {
+  padding: 8px;
+  border-radius: var(--radius-button);
+  font-size: 0.9375rem;
+  color: var(--color-text-body);
+  cursor: pointer;
+  transition: background 0.1s, color 0.1s;
+}
+
+.dropdown__option:hover {
+  background: var(--color-primary);
+  color: #ffffff;
+}
+
+.dropdown__option:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+/* ── Skeleton shimmer ─────────────────────────────────────────────────
+   Applied to placeholder elements before offer data has loaded.
+   Uses the tile's own card background so it blends with any tile type.
+──────────────────────────────────────────────────────────────────── */
+@keyframes shimmer {
+  from { background-position: -400px 0; }
+  to   { background-position:  400px 0; }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    #e8e8e8 25%,
+    #f4f4f4 50%,
+    #e8e8e8 75%
+  );
+  background-size: 800px 100%;
+  animation: shimmer 1.4s infinite linear;
+  border-radius: var(--radius-button);
+}
+
+.skeleton--logo {
+  width: 64px;
+  height: 64px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.skeleton--title {
+  height: 28px;
+  width: 70%;
+}
+
+.skeleton--line {
+  height: 14px;
+  width: 100%;
+}
+
+.skeleton--line-short {
+  width: 55%;
+}
+
+.skeleton--price {
+  height: 20px;
+  width: 40%;
+}
+
+.skeleton--btn {
+  height: 34px;
+  width: 120px;
+  border-radius: var(--radius-button);
+  margin-top: 4px;
+}
+
+.tile__image-wrap.skeleton {
+  border-radius: 0;
+}
+
+.tile--small .tile__image-wrap.skeleton,
+.tile--sku   .tile__image-wrap.skeleton {
+  border-radius: var(--radius-card) 0 0 var(--radius-card);
+}
+
+.skeleton-slide {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+

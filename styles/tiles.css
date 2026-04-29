@@ -1,0 +1,359 @@
+/* ── Base tile card ─────────────────────────────────────────────────── */
+.tile {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.tile:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ── Shared tile body ───────────────────────────────────────────────── */
+.tile__body {
+  padding: 16px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tile__title {
+  font-size: var(--font-size-section-title);
+  font-weight: 600;
+  color: var(--color-text-heading);
+  line-height: 1.3;
+}
+
+.tile__desc {
+  font-size: 0.875rem;
+  color: var(--color-text-body);
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tile__cta {
+  align-self: flex-start;
+  margin-top: 4px;
+}
+
+/* ── Shared image container ─────────────────────────────────────────── */
+.tile__image-wrap {
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.tile__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ── Badge / chip ───────────────────────────────────────────────────── */
+.tile__badge {
+  display: inline-block;
+  background: color-mix(in srgb, var(--color-bg-badge) var(--bg-badge-opacity), transparent);
+  color: var(--color-text-badge);
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: var(--radius-badge);
+  line-height: 1.4;
+  align-self: flex-start;
+}
+
+/* ── Pricing ────────────────────────────────────────────────────────── */
+.tile__pricing {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.tile__price-original {
+  font-size: 0.875rem;
+  color: var(--color-price-strike);
+  position: relative;
+}
+
+.tile__price-original::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--color-price-strike);
+  transform: rotate(-15deg);
+}
+
+.tile__price-sale {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-text-heading);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   CAROUSEL TILE
+   Left column, full height, brand logo + content
+════════════════════════════════════════════════════════════════════ */
+.tile--carousel {
+  display: flex;
+  flex-direction: column;
+  min-height: 280px;
+  position: relative;
+}
+
+.carousel__content {
+  flex: 1;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  min-height: 280px;
+}
+
+.carousel__slide {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+
+.carousel__slide--hidden {
+  display: none;
+}
+
+/* Pin CTA to bottom regardless of title/desc length */
+.carousel__slide .tile__cta {
+  margin-top: auto;
+}
+
+.carousel__logo {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.tile--carousel .tile__title {
+  font-size: 2rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tile--carousel .tile__desc {
+  font-size: 0.9375rem;
+}
+
+/* Navigation arrows — straddles the bottom edge of the carousel column */
+.carousel__nav {
+  position: absolute;
+  bottom: 0;
+  right: 1rem;
+  transform: translateY(50%);
+  padding: 0.825rem 1.25rem;
+  display: flex;
+  gap: 0.825rem;
+  z-index: 2;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.carousel__nav[hidden] {
+  display: none;
+}
+
+.carousel__btn {
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: #ffffff;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.carousel__btn:hover {
+  background: var(--color-primary-hover);
+}
+
+.carousel__btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   SMALL TILE
+   Image left (desktop), image top (mobile)
+════════════════════════════════════════════════════════════════════ */
+.tile--small {
+  display: flex;
+  flex-direction: row;
+}
+
+.tile--small .tile__image-wrap {
+  width: calc(50% - 1rem);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.tile--small .tile__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tile--small .tile__body {
+  flex: 1;
+  justify-content: center;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   SKU TILE
+   Always image-left layout (small image + badge + price + outline CTA)
+════════════════════════════════════════════════════════════════════ */
+.tile--sku {
+  display: flex;
+  flex-direction: row;
+  position: relative;
+}
+
+.tile--sku .tile__image-wrap {
+  width: calc(50% - 1rem);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tile--sku .tile__image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.tile--sku .tile__badge {
+  position: absolute;
+  top: 16px;
+  left: calc(50% - 1rem + 16px);
+}
+
+.tile--sku .tile__body {
+  flex: 1;
+  justify-content: flex-start;
+  gap: 8px;
+  padding-top: 43px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   BANNER TILE
+   Full-width, image left ~35%, content right
+════════════════════════════════════════════════════════════════════ */
+.tile--banner {
+  display: flex;
+  flex-direction: row;
+}
+
+.tile--banner .tile__image-wrap {
+  width: 35%;
+  aspect-ratio: 16 / 10;
+  max-height: 200px;
+  flex-shrink: 0;
+}
+
+.tile--banner .tile__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tile--banner .tile__body {
+  flex: 1;
+  justify-content: center;
+}
+
+.tile--banner .tile__title {
+  font-size: 1.25rem;
+}
+
+.tile--banner .tile__desc {
+  -webkit-line-clamp: 2;
+}
+
+/* ── Responsive tile adjustments ────────────────────────────────────── */
+@media (max-width: 768px) {
+
+  .tile--small {
+    flex-direction: column;
+  }
+
+  .tile--small .tile__image-wrap {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+  }
+
+  .tile--banner {
+    flex-direction: column;
+  }
+
+  .tile--banner .tile__image-wrap {
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    max-height: 180px;
+  }
+
+  .tile--sku {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .tile--sku .tile__image-wrap {
+    flex: 0 0 50%;
+    width: auto;
+  }
+
+  .tile--sku .tile__badge {
+    position: static;
+    flex: 0 0 auto;
+    align-self: flex-start;
+    margin-left: auto;
+    margin-top: 12px;
+    margin-right: 12px;
+  }
+
+  .tile--sku .tile__body {
+    flex: 0 0 100%;
+    padding-top: 0;
+  }
+
+  .tile__title,
+  .tile--carousel .tile__title,
+  .tile--banner .tile__title {
+    font-size: 1.125rem;
+  }
+
+  .carousel__content {
+    padding: 20px 20px 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .tile__body {
+    padding: 12px 16px 16px;
+  }
+}

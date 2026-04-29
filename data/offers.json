@@ -1,0 +1,228 @@
+{
+  "devices": [
+    {
+      "id": "5CD9396KWX",
+      "label": "5CD9396KWX",
+      "name": "HP Envy 6055e All-in-One Printer",
+      "warrantyStatus": "In warranty",
+      "productNumber": "7NM78PA",
+      "image": "assets/images/printer.webp"
+    },
+    {
+      "id": "VNB2345XYZ",
+      "label": "VNB2345XYZ",
+      "name": "HP Smart Tank 7602 All-in-One Printer",
+      "warrantyStatus": "In warranty",
+      "productNumber": "28B97A",
+      "image": "assets/images/smart-tank.webp"
+    },
+    {
+      "id": "TH8734PRQ",
+      "label": "TH8734PRQ",
+      "name": "HP OfficeJet Pro 9015e All-in-One",
+      "warrantyStatus": "In warranty",
+      "productNumber": "1G5L3A",
+      "image": "assets/images/printer-jet-pro.webp"
+    }
+  ],
+  "offerSets": {
+    "5CD9396KWX": {
+      "stickyFooter": {
+        "id": "footer-envy",
+        "title": "Not enrolled yet?",
+        "ctaLabel": "Enroll in HP+",
+        "ctaUrl": "#enroll-hp-plus"
+      },
+      "carousel": [
+        {
+          "html": "<div class='carousel__slide' data-offer-id='{{id}}'><img src='{{logoSrc}}' alt='{{logoAlt}}' class='carousel__logo'><h3 class='tile__title'>{{title}}</h3><p class='tile__desc'>{{description}}</p><a href='{{ctaUrl}}' class='btn btn--primary tile__cta' data-offer-id='{{id}}'>{{ctaLabel}}</a></div>",
+          "id": "offer-envy-c1",
+          "logoSrc": "assets/images/mcafee-logo.png",
+          "logoAlt": "McAfee Total Protection",
+          "title": "Stay Protected Online",
+          "description": "Get McAfee Total Protection free for 12 months with your HP Envy device.",
+          "ctaLabel": "Claim offer",
+          "ctaUrl": "#mcafee"
+        },
+        {
+          "html": "<div class='carousel__slide' data-offer-id='{{id}}'><img src='{{logoSrc}}' alt='{{logoAlt}}' class='carousel__logo'><h3 class='tile__title'>{{title}}</h3><p class='tile__desc'>{{description}}</p><a href='{{ctaUrl}}' class='btn btn--primary tile__cta' data-offer-id='{{id}}'>{{ctaLabel}}</a></div>",
+          "id": "offer-envy-c2",
+          "logoSrc": "assets/images/hp-instant-ink-logo.png",
+          "logoAlt": "HP Instant Ink",
+          "title": "Never Run Out of Ink",
+          "description": "Try HP Instant Ink free for 2 months. Plans start at $0.99/month.",
+          "ctaLabel": "Get started",
+          "ctaUrl": "#instant-ink"
+        },
+        {
+          "html": "<div class='carousel__slide' data-offer-id='{{id}}'><img src='{{logoSrc}}' alt='{{logoAlt}}' class='carousel__logo'><h3 class='tile__title'>{{title}}</h3><p class='tile__desc'>{{description}}</p><a href='{{ctaUrl}}' class='btn btn--primary tile__cta' data-offer-id='{{id}}'>{{ctaLabel}}</a></div>",
+          "id": "offer-envy-c3",
+          "logoSrc": "assets/images/kaspersky-logo.svg",
+          "logoAlt": "Kaspersky Total Security",
+          "title": "Stay Protected Online",
+          "description": "Get Kaspersky Total Security free for 12 months with your HP Envy device.",
+          "ctaLabel": "Claim offer",
+          "ctaUrl": "#kaspersky"
+        }
+      ],
+      "stack": [
+        {
+          "html": "<article class='tile tile--small' data-offer-id='{{id}}' tabindex='0' aria-label='{{title}}'><div class='tile__image-wrap'><img src='{{imageSrc}}' alt='{{imageAlt}}' class='tile__image' loading='lazy' decoding='async' onerror=\"this.onerror=null;this.src='assets/images/tile-placeholder.svg'\"></div><div class='tile__body'><h3 class='tile__title'>{{title}}</h3><p class='tile__desc'>{{description}}</p><a href='{{ctaUrl}}' class='btn btn--primary tile__cta' data-offer-id='{{id}}'>{{ctaLabel}}</a></div></article>",
+          "id": "offer-envy-s1",
+          "imageSrc": "assets/images/envy-printer-banner.png",
+          "imageAlt": "HP Envy 6055e printing a photo",
+          "title": "Small Tile Offer Title",
+          "description": "Small tile offer description - Lorem ipsum dolor sit amet, consectetur...",
+          "ctaLabel": "Offer button",
+          "ctaUrl": "#shop-ink"
+        },
+        {
+          "html": "<article class='tile tile--sku' data-offer-id='{{id}}' tabindex='0' aria-label='{{badge}}: {{description}}'><div class='tile__image-wrap'><img src='{{imageSrc}}' alt='{{imageAlt}}' class='tile__image' loading='lazy' decoding='async' onerror=\"this.onerror=null;this.src='assets/images/tile-placeholder.svg'\"></div><span class='tile__badge'>{{badge}}</span><div class='tile__body'><p class='tile__desc'>{{description}}</p><div class='tile__pricing'><span class='tile__price-original'>{{originalPrice}}</span><span class='tile__price-sale'>{{salePrice}}</span></div><a href='{{ctaUrl}}' class='btn btn--outline tile__cta' data-offer-id='{{id}}'>{{ctaLabel}}</a></div></article>",
+          "id": "offer-envy-sku1",
+          "imageSrc": "assets/images/envy-printer-offer.png",
+          "imageAlt": "HP OfficeJet Pro 9015e printer",
+          "badge": "SKU tile offer title",
+          "description": "SKU tile offer description - Lorem ipsum dolor sit amet, consectetur...",
+          "originalPrice": "$999.99",
+          "salePrice": "$499.99",
+          "ctaLabel": "Offer button",
+          "ctaUrl": "#upgrade"
+        }
+      ],
+      "youMayAlsoLike": [
+        {
+          "html": "<article class='tile tile--banner' data-offer-id='{{id}}' tabindex='0' aria-label='{{title}}'><div class='tile__image-wrap'><img src='{{imageSrc}}' alt='{{imageAlt}}' class='tile__image' loading='lazy' decoding='async' onerror=\"this.onerror=null;this.src='assets/images/tile-placeholder.svg'\"></div><div class='tile__body'><h3 class='tile__title'>{{title}}</h3><p class='tile__desc'>{{description}}</p><a href='{{ctaUrl}}' class='btn btn--primary tile__cta' data-offer-id='{{id}}'>{{ctaLabel}}</a></div></article>",
+          "id": "offer-envy-b1",
+          "imageSrc": "assets/images/banner.png",
+          "imageAlt": "HP Instant Ink setup on a desk",
+          "title": "Banner Offer Title",
+          "description": "banner offer description - Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.",
+          "ctaLabel": "Offer button",
+          "ctaUrl": "#instant-ink-plan"
+        }
+      ]
+    },
+    "VNB2345XYZ": {
+      "stickyFooter": {
+        "id": "footer-smarttank",
+        "title": "Not enrolled yet?",
+        "ctaLabel": "Enroll in HP+",
+        "ctaUrl": "#enroll-hp-plus"
+      },
+      "carousel": [
+        {
+          "html": "<div class='carousel__slide' data-offer-id='{{id}}'><img src='{{logoSrc}}' alt='{{logoAlt}}' class='carousel__logo'><h3 class='tile__title'>{{title}}</h3><p class='tile__desc'>{{description}}</p><a href='{{ctaUrl}}' class='btn btn--primary tile__cta' data-offer-id='{{id}}'>{{ctaLabel}}</a></div>",
+          "id": "offer-st-c1",
+          "logoSrc": "assets/images/hp-instant-ink-logo.png",
+          "logoAlt": "HP Instant Ink",
+          "title": "Never Run Out of Ink",
+          "description": "Try HP Instant Ink free for 2 months with your Smart Tank. Plans start at $0.99/month.",
+          "ctaLabel": "Get started",
+          "ctaUrl": "#instant-ink"
+        },
+        {
+          "html": "<div class='carousel__slide' data-offer-id='{{id}}'><img src='{{logoSrc}}' alt='{{logoAlt}}' class='carousel__logo'><h3 class='tile__title'>{{title}}</h3><p class='tile__desc'>{{description}}</p><a href='{{ctaUrl}}' class='btn btn--primary tile__cta' data-offer-id='{{id}}'>{{ctaLabel}}</a></div>",
+          "id": "offer-st-c2",
+          "logoSrc": "assets/images/care-pack-logo.webp",
+          "logoAlt": "HP Care Pack",
+          "title": "Extend Your Protection",
+          "description": "Add an HP Care Pack service plan and get 2 years of priority support and on-site repair.",
+          "ctaLabel": "Add Care Pack",
+          "ctaUrl": "#care-pack"
+        }
+      ],
+      "stack": [
+        {
+          "html": "<article class='tile tile--small' data-offer-id='{{id}}' tabindex='0' aria-label='{{title}}'><div class='tile__image-wrap'><img src='{{imageSrc}}' alt='{{imageAlt}}' class='tile__image' loading='lazy' decoding='async' onerror=\"this.onerror=null;this.src='assets/images/tile-placeholder.svg'\"></div><div class='tile__body'><h3 class='tile__title'>{{title}}</h3><p class='tile__desc'>{{description}}</p><a href='{{ctaUrl}}' class='btn btn--primary tile__cta' data-offer-id='{{id}}'>{{ctaLabel}}</a></div></article>",
+          "id": "offer-st-s1",
+          "imageSrc": "assets/images/hp-smart-tank-printer-banner.jpg",
+          "imageAlt": "HP Smart Tank 7602 printing a photo",
+          "title": "Small Tile Offer Title",
+          "description": "Small tile offer description - Lorem ipsum dolor sit amet, consectetur...",
+          "ctaLabel": "Offer button",
+          "ctaUrl": "#shop-ink"
+        },
+        {
+          "html": "<article class='tile tile--sku' data-offer-id='{{id}}' tabindex='0' aria-label='{{badge}}: {{description}}'><div class='tile__image-wrap'><img src='{{imageSrc}}' alt='{{imageAlt}}' class='tile__image' loading='lazy' decoding='async' onerror=\"this.onerror=null;this.src='assets/images/tile-placeholder.svg'\"></div><span class='tile__badge'>{{badge}}</span><div class='tile__body'><p class='tile__desc'>{{description}}</p><div class='tile__pricing'><span class='tile__price-original'>{{originalPrice}}</span><span class='tile__price-sale'>{{salePrice}}</span></div><a href='{{ctaUrl}}' class='btn btn--outline tile__cta' data-offer-id='{{id}}'>{{ctaLabel}}</a></div></article>",
+          "id": "offer-st-sku1",
+          "imageSrc": "assets/images/hp-smart-tank-offer.png",
+          "imageAlt": "HP Smart Tank 7602 printer",
+          "badge": "SKU tile offer title",
+          "description": "SKU tile offer description - Lorem ipsum dolor sit amet, consectetur...",
+          "originalPrice": "$499.99",
+          "salePrice": "$349.99",
+          "ctaLabel": "Offer button",
+          "ctaUrl": "#ink-bottle-deal"
+        }
+      ],
+      "youMayAlsoLike": [
+        {
+          "html": "<article class='tile tile--banner' data-offer-id='{{id}}' tabindex='0' aria-label='{{title}}'><div class='tile__image-wrap'><img src='{{imageSrc}}' alt='{{imageAlt}}' class='tile__image' loading='lazy' decoding='async' onerror=\"this.onerror=null;this.src='assets/images/tile-placeholder.svg'\"></div><div class='tile__body'><h3 class='tile__title'>{{title}}</h3><p class='tile__desc'>{{description}}</p><a href='{{ctaUrl}}' class='btn btn--primary tile__cta' data-offer-id='{{id}}'>{{ctaLabel}}</a></div></article>",
+          "id": "offer-st-b1",
+          "imageSrc": "assets/images/banner.png",
+          "imageAlt": "HP Smart Tank printing a family photo",
+          "title": "Banner Offer Title",
+          "description": "banner offer description - Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.",
+          "ctaLabel": "Offer button",
+          "ctaUrl": "#smart-tank-supplies"
+        }
+      ]
+    },
+    "TH8734PRQ": {
+      "stickyFooter": {
+        "id": "footer-officejet",
+        "title": "Activate HP+ smart features",
+        "ctaLabel": "Activate now",
+        "ctaUrl": "#activate-hp-plus"
+      },
+      "carousel": [
+        {
+          "html": "<div class='carousel__slide' data-offer-id='{{id}}'><img src='{{logoSrc}}' alt='{{logoAlt}}' class='carousel__logo'><h3 class='tile__title'>{{title}}</h3><p class='tile__desc'>{{description}}</p><a href='{{ctaUrl}}' class='btn btn--primary tile__cta' data-offer-id='{{id}}'>{{ctaLabel}}</a></div>",
+          "id": "offer-oj-c1",
+          "logoSrc": "assets/images/hp-plus-logo.png",
+          "logoAlt": "HP+",
+          "title": "Unlock HP+ Smart Features",
+          "description": "Activate HP+ for free and get advanced app features, extended warranty, and more.",
+          "ctaLabel": "Activate HP+",
+          "ctaUrl": "#hp-plus"
+        }
+      ],
+      "stack": [
+        {
+          "html": "<article class='tile tile--small' data-offer-id='{{id}}' tabindex='0' aria-label='{{title}}'><div class='tile__image-wrap'><img src='{{imageSrc}}' alt='{{imageAlt}}' class='tile__image' loading='lazy' decoding='async' onerror=\"this.onerror=null;this.src='assets/images/tile-placeholder.svg'\"></div><div class='tile__body'><h3 class='tile__title'>{{title}}</h3><p class='tile__desc'>{{description}}</p><a href='{{ctaUrl}}' class='btn btn--primary tile__cta' data-offer-id='{{id}}'>{{ctaLabel}}</a></div></article>",
+          "id": "offer-oj-s1",
+          "imageSrc": "assets/images/office-jet-banner.jpg",
+          "imageAlt": "HP OfficeJet Pro 9015e in use",
+          "title": "Small Tile Offer Title",
+          "description": "Small tile offer description - Lorem ipsum dolor sit amet, consectetur...",
+          "ctaLabel": "Offer button",
+          "ctaUrl": "#shop-paper"
+        },
+        {
+          "html": "<article class='tile tile--sku' data-offer-id='{{id}}' tabindex='0' aria-label='{{badge}}: {{description}}'><div class='tile__image-wrap'><img src='{{imageSrc}}' alt='{{imageAlt}}' class='tile__image' loading='lazy' decoding='async' onerror=\"this.onerror=null;this.src='assets/images/tile-placeholder.svg'\"></div><span class='tile__badge'>{{badge}}</span><div class='tile__body'><p class='tile__desc'>{{description}}</p><div class='tile__pricing'><span class='tile__price-original'>{{originalPrice}}</span><span class='tile__price-sale'>{{salePrice}}</span></div><a href='{{ctaUrl}}' class='btn btn--outline tile__cta' data-offer-id='{{id}}'>{{ctaLabel}}</a></div></article>",
+          "id": "offer-oj-sku1",
+          "imageSrc": "assets/images/office-jet-printer-offer.png",
+          "imageAlt": "HP 910XL combo ink pack",
+          "badge": "SKU tile offer title",
+          "description": "SKU tile offer description - Lorem ipsum dolor sit amet, consectetur...",
+          "originalPrice": "$79.99",
+          "salePrice": "$49.99",
+          "ctaLabel": "Offer button",
+          "ctaUrl": "#ink-deal"
+        }
+      ],
+      "youMayAlsoLike": [
+        {
+          "html": "<article class='tile tile--banner' data-offer-id='{{id}}' tabindex='0' aria-label='{{title}}'><div class='tile__image-wrap'><img src='{{imageSrc}}' alt='{{imageAlt}}' class='tile__image' loading='lazy' decoding='async' onerror=\"this.onerror=null;this.src='assets/images/tile-placeholder.svg'\"></div><div class='tile__body'><h3 class='tile__title'>{{title}}</h3><p class='tile__desc'>{{description}}</p><a href='{{ctaUrl}}' class='btn btn--primary tile__cta' data-offer-id='{{id}}'>{{ctaLabel}}</a></div></article>",
+          "id": "offer-oj-b1",
+          "imageSrc": "assets/images/banner.png",
+          "imageAlt": "HP accessories and supplies",
+          "title": "Banner Offer Title",
+          "description": "banner offer description - Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.",
+          "ctaLabel": "Offer button",
+          "ctaUrl": "#accessories"
+        }
+      ]
+    }
+  }
+}
